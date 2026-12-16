@@ -40,8 +40,8 @@ class TutientvProvider extends BaseProvider {
       originalName: it.title,
       year: it.year || undefined,
       type: Number(it.episodeCount) === 1 ? 'movie' : 'series',
-      poster: mapImageUrl(it.thumbnailUrl1, cdn),
-      background: mapImageUrl(it.thumbnailUrl2 || it.thumbnailUrl1, cdn),
+      poster: mapImageUrl(it.thumbnailUrl2 || it.thumbnailUrl1, cdn),
+      background: mapImageUrl(it.thumbnailUrl1 || it.thumbnailUrl2, cdn),
       description: stripHtml(it.description),
       genres: splitGenres(it.genre)
     };
