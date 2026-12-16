@@ -19,6 +19,7 @@ const CTORS = {
   tophim: 'TophimProvider',
   k20: 'K20Provider',
   tutientv: 'TutientvProvider',
+  yumeianime: 'YumeianimeProvider',
   xem20: 'Xem20Provider'
 };
 

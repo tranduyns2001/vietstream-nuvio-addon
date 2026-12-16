@@ -29,6 +29,9 @@ const CATALOG_DEFS = {
     { type: 'series', id: 'phim4k-phim-bo', name: 'Phim bộ 4K (Phim4K)' }
   ],
   tophim: [],
+  yumeianime: [
+    { type: 'movie', id: 'yumeianime-doraemon', name: 'Doraemon Movies (YumeiAnime)' }
+  ],
   tutientv: [
     { type: 'series', id: 'tutientv-hoat-hinh', name: 'Hoạt hình Trung Quốc (TuTienTV)' }
   ],
