@@ -29,6 +29,9 @@ const CATALOG_DEFS = {
     { type: 'series', id: 'phim4k-phim-bo', name: 'Phim bộ 4K (Phim4K)' }
   ],
   tophim: [],
+  tutientv: [
+    { type: 'series', id: 'tutientv-hoat-hinh', name: 'Hoạt hình Trung Quốc (TuTienTV)' }
+  ],
   k20: [
     { type: 'movie', id: 'k20-movie', name: 'Phim lẻ đa nguồn (K20)' },
     { type: 'series', id: 'k20-series', name: 'Phim bộ đa nguồn (K20)' }

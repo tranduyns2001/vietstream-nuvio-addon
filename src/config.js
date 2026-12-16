@@ -81,6 +81,18 @@ const PROVIDERS = {
     enabled: ENABLED_LIST ? ENABLED_LIST.includes('k20') : true,
     proxy: false
   },
+  tutientv: {
+    id: 'tutientv',
+    name: 'TuTienTV',
+    prefix: 'tt_',
+    apiUrl: process.env.TUTIENTV_API_URL || 'https://api.tutien.com.vn',
+    cdnImage: process.env.TUTIENTV_CDN_IMAGE || 'https://img.tutien.com.vn',
+    siteUrl: 'https://tutien.com.vn',
+    referer: 'https://tutien.com.vn/',
+    enabled: ENABLED_LIST ? ENABLED_LIST.includes('tutientv') : true,
+    // Luồng HLS có thể cần Referer → đi qua HLS proxy của addon
+    proxy: true
+  },
   xem20: {
     id: 'xem20',
     name: 'Xem20',
@@ -108,7 +120,7 @@ const CONFIG = {
     process.env.USER_AGENT ||
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   // Danh sách nguồn được bọc qua HLS proxy của addon ("*" = tất cả, "none" = không nguồn nào)
-  proxyProviders: csv('PROXY_PROVIDERS', ['nguonc']),
+  proxyProviders: csv('PROXY_PROVIDERS', ['nguonc', 'tutientv']),
   manifest: {
     id: 'community.vietstream',
     version: process.env.VERSION || '1.1.0',

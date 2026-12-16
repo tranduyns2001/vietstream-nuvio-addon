@@ -18,6 +18,7 @@ const CTORS = {
   phim4k: 'Phim4kProvider',
   tophim: 'TophimProvider',
   k20: 'K20Provider',
+  tutientv: 'TutientvProvider',
   xem20: 'Xem20Provider'
 };
 
