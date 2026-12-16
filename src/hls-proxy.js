@@ -42,6 +42,24 @@ function proxify(base, target, ref, origin, isManifest) {
   return `${base}/hls/${isManifest ? 'manifest.m3u8' : 'seg'}?url=${b64e(target)}&ref=${b64e(ref)}&origin=${b64e(origin)}`;
 }
 
+const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+// Một số CDN giấu segment MPEG-TS sau một file PNG giả (PNG hợp lệ + dữ liệu TS phía sau).
+// Bóc phần PNG để player nhận được TS thuần. Trả về buffer gốc nếu không phải kiểu này.
+function stripPngPrefix(buf) {
+  if (!buf || buf.length < 16 || !buf.subarray(0, 8).equals(PNG_SIG)) return buf;
+  const iend = buf.indexOf('IEND');
+  if (iend >= 0) {
+    const start = iend + 8; // 'IEND' + CRC 4 byte
+    if (buf[start] === 0x47) return buf.subarray(start);
+  }
+  // Dự phòng: tìm byte sync 0x47 lặp lại mỗi 188 byte
+  for (let i = 8; i + 376 < buf.length; i++) {
+    if (buf[i] === 0x47 && buf[i + 188] === 0x47 && buf[i + 376] === 0x47) return buf.subarray(i);
+  }
+  return buf;
+}
+
 function resolveUrl(base, u) {
   try {
     return new URL(u, base).href;
@@ -109,6 +127,18 @@ router.get('/hls/seg', async (req, res) => {
       res.set('Content-Type', 'application/vnd.apple.mpegurl');
       return res.send(rewriteM3u8(text, up.url || target, ref, origin, base));
     }
+    if (up.ok && (/image\/png/i.test(ct) || /\.png(\?|$)/i.test(target))) {
+      const raw = Buffer.from(await up.arrayBuffer());
+      const out = stripPngPrefix(raw);
+      if (out !== raw) {
+        res.set('Content-Type', 'video/mp2t');
+        res.set('Content-Length', String(out.length));
+        res.set('Cache-Control', 'no-cache');
+        return res.end(out);
+      }
+      res.set('Content-Type', ct || 'application/octet-stream');
+      return res.end(raw);
+    }
     res.status(up.status);
     for (const h of ['content-type', 'content-length', 'content-range', 'accept-ranges']) {
       const v = up.headers.get(h);
@@ -122,4 +152,4 @@ router.get('/hls/seg', async (req, res) => {
   }
 });
 
-module.exports = { router, getBaseUrl, b64e, b64d };
+module.exports = { router, getBaseUrl, b64e, b64d, stripPngPrefix };

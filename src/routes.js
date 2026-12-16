@@ -8,6 +8,7 @@ const cinemeta = require('./cinemeta');
 const { cached, getJson } = require('./utils');
 const { router: hlsRouter, getBaseUrl, b64e } = require('./hls-proxy');
 const { buildManifest, enabledProviders } = require('./manifest');
+const { createWebRouter } = require('./web');
 
 // ---------- Khởi tạo provider ----------
 const CTORS = {
@@ -35,6 +36,7 @@ for (const cfg of enabledProviders()) {
 
 const router = express.Router();
 router.use(hlsRouter);
+router.use(createWebRouter(providers));
 
 // ---------- Helpers ----------
 
