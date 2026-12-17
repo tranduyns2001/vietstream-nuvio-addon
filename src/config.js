@@ -18,7 +18,7 @@ const PROVIDERS = {
     cdnImage: process.env.KKPHIM_CDN_IMAGE || 'https://phimimg.com',
     referer: 'https://phimapi.com/',
     enabled: ENABLED_LIST ? ENABLED_LIST.includes('kkphim') : true,
-    proxy: false
+    proxy: true
   },
   ophim: {
     id: 'ophim',
